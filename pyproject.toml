@@ -39,9 +39,9 @@ urls.homepage = "https://github.com/bashu/django-fancybox/"
 
 [dependency-groups]
 dev = [
-  "coverage==7.18.0",
+  "coverage==7.18.1",
   "django-upgrade==1.33.0",
-  "djlint==1.54.16",
+  "djlint==1.54.19",
   "pre-commit==4.7.0",
   "pytest==9.2.0",
   "pytest-django==4.14.0",
