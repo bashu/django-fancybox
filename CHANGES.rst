@@ -1,6 +1,12 @@
 Changes
 -------
 
+Unreleased
+~~~~~~~~~~
+
+* Open only links with the exact ``fancybox`` class. Links with similar class names, such as
+  ``fancybox-link``, are no longer picked up unless they have ``data-fancybox``.
+
 0.2.0 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~
 
