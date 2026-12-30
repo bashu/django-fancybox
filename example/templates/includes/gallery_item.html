@@ -1,0 +1,12 @@
+{% load static %}
+
+<a data-fancybox="images"
+   data-caption="{{ caption }}"
+   href="{% static image %}"
+   class="fancybox block overflow-hidden rounded-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+  <img src="{% static image %}"
+       alt="{{ caption }}"
+       width="1200"
+       height="800"
+       class="w-full" />
+</a>

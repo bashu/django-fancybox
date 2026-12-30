@@ -1,17 +1,44 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block extra_head_base %}
+  {# Tailwind compiles styles in the browser: good enough for a demo, not meant for production. #}
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"
+          integrity="sha384-t+qLIxS5zM/KF99/doWY+dxTsavdvgayaZt8A9ntLsUjEkiXzYl5M3Ij8zVFPL9j"
+          crossorigin="anonymous"></script>
+  <style type="text/tailwindcss">
+    @layer components {
+
+      /* Markup of these comes from "fancybox/base.html". */
+      .modal-content {
+        @apply max-w-md text-slate-700;
+      }
+
+      .modal-header {
+        @apply mb-2 text-lg font-semibold text-slate-900;
+      }
+    }
+  </style>
   {% include "fancybox/fancybox_css.html" %}
   {% block extra_head %}
   {% endblock extra_head %}
 {% endblock extra_head_base %}
+{% block header %}
+  <div class="mx-auto max-w-2xl px-4 py-6">
+    <h1 class="text-xl font-semibold tracking-tight">
+      <a href="{% url 'homepage' %}">django-fancybox</a>
+    </h1>
+    <p class="mt-1 text-sm text-slate-500">{% translate "Simple fancybox modal for Django" %}</p>
+  </div>
+{% endblock header %}
 {% block content_outer %}
   <div class="{% block content_class %}{% endblock %}">
     {% block content_title_outer %}
-      <h1 class="{% block content_title_class %}{% endblock %}">
+      <h2 class="mb-4 text-lg font-semibold {% block content_title_class %}{% endblock %}">
         {% block content_title %}
         {% endblock content_title %}
-      </h1>
+      </h2>
     {% endblock content_title_outer %}
     {% block content %}
     {% endblock content %}

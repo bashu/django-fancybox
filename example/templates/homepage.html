@@ -5,14 +5,30 @@
 {% block head_title %}
   {% translate "Example" %}
 {% endblock %}
-{% block content_title %}
-  {% translate "Fancybox example" %}
-{% endblock %}
+{% block content_title_outer %}{% endblock %}
 {% block content %}
-  <a data-fancybox
-     data-type="ajax"
-     href="{% url 'remote.html' %}"
-     class="fancybox">{% translate "Click here" %}</a> or  <a data-fancybox="images"
-                                                              href="https://www.reactiongifs.com/r/mgc.gif"
-                                                              class="fancybox">{% translate "here" %}</a>
+  <div class="space-y-6">
+    <section class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <h2 class="font-semibold">{% translate "Ajax page" %}</h2>
+      <p class="mt-1 mb-4 text-sm text-slate-500">{% translate "Loads another Django page and shows it in a modal window." %}</p>
+      <a data-fancybox
+         data-type="ajax"
+         href="{% url 'remote.html' %}"
+         class="fancybox inline-flex min-h-11 items-center rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">{% translate "Open the page" %}</a>
+    </section>
+    <section class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <h2 class="font-semibold">{% translate "Image gallery" %}</h2>
+      <p class="mt-1 mb-4 text-sm text-slate-500">
+        {% translate "Links with the same data-fancybox value form a gallery. Browse it with the arrow keys." %}
+      </p>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {% translate "Mountains in the morning" as morning_caption %}
+        {% include "includes/gallery_item.html" with image="example/images/morning.svg" caption=morning_caption %}
+        {% translate "Mountains by day" as day_caption %}
+        {% include "includes/gallery_item.html" with image="example/images/day.svg" caption=day_caption %}
+        {% translate "Mountains at night" as night_caption %}
+        {% include "includes/gallery_item.html" with image="example/images/night.svg" caption=night_caption %}
+      </div>
+    </section>
+  </div>
 {% endblock %}
