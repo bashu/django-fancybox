@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-fancybox"
-version = "0.2.0"
+version = "0.2.1"
 description = "Simple fancybox modal for Django"
 license = "BSD-3-Clause AND GPL-3.0-only"
 license-files = [ "LICENSE", "src/fancybox/static/fancybox/LICENSE" ]
