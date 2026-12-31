@@ -11,24 +11,22 @@
       {% endblock extra_head %}
     {% endblock extra_head_base %}
   </head>
-  <body class="{% block body_class %}{% endblock %}">
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased {% block body_class %}{% endblock %}">
     <noscript>
-      <div class="noscript text-center alert alert-danger">
-        {% blocktranslate %}For full functionality of this site it is necessary to enable JavaScript. Here are the <a class="alert-link" href="https://www.enable-javascript.com/" target="_blank" rel="noopener"> instructions how to enable JavaScript in your web browser</a>.{% endblocktranslate %}
+      <div>
+        {% blocktranslate %}For full functionality of this site it is necessary to enable JavaScript. Here are the <a href="https://www.enable-javascript.com/" target="_blank" rel="noopener"> instructions how to enable JavaScript in your web browser</a>.{% endblocktranslate %}
       </div>
     </noscript>
     {% block body %}
-      <header>
+      <header class="border-b border-slate-200 bg-white">
         {% block header %}{% endblock %}
       </header>
-      <section id="content" class="container" role="main">
-        <div class="row">
-          {% block content_outer %}
-            {% block content %}{% endblock %}
-          {% endblock content_outer %}
-        </div>
-      </section>
-      <footer>
+      <main id="content" class="mx-auto max-w-2xl px-4 py-10">
+        {% block content_outer %}
+          {% block content %}{% endblock %}
+        {% endblock content_outer %}
+      </main>
+      <footer class="mx-auto max-w-2xl px-4 pb-10 text-sm text-slate-500">
         {% block footer %}{% endblock %}
       </footer>
       {% block extra_body_base %}
