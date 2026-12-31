@@ -1,5 +1,6 @@
 # django-fancybox
 
+> [!WARNING]
 > **This project is no longer maintained.** Fancybox 3 is archived by its
 > authors. Please note that the bundled Fancybox 3.5.7 is licensed under
 > GPLv3, or a commercial license for commercial use. For new projects use
